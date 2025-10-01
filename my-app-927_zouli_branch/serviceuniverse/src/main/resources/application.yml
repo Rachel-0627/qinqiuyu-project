@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:govapp;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  mvc:
+    cors:
+      mappings:
+        /api/**:
+          allowed-origins: "*"
+          allowed-methods: "*"
+          allowed-headers: "*"
+          allow-credentials: false
+          max-age: 3600
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+server:
+  port: 8080
